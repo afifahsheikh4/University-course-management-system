@@ -1,0 +1,6 @@
+{
+  "code-runner.executorMap": {
+    "cpp": "cd $dir ; if ($?) { g++ -std=c++17 (Get-ChildItem -Name *.cpp) -o main } ; if ($?) { .\\main }"
+  },
+  "code-runner.runInTerminal": true
+}
