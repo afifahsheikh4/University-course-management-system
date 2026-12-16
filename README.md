@@ -1,103 +1,428 @@
-# Course Registration Book | Windows web interface
+# 🎓 University Course Registration System
 
-1. Extract the entire ZIP and open Start.cmd. Node.js 20+ must already be available.
-2. Keep the terminal open. If the browser does not open, visit http://127.0.0.1:3287
-3. Sign in as 2025066 (Afifah Sheikh) with demo, or choose Admin and enter admin123.
-   Reg numbers are 2025 followed by 3 digits. Use Create account for a new student.
-4. Stop the server with Ctrl+C. Run only one interface and one session at a time.
+### 📚 Data Structures & Algorithms — Semester Project
 
-The site runs offline. No database, npm install or cloud account is needed to run it.
-The bundled executable is the original Windows C++ console program. Start.cmd runs
-server.cjs, which sends menu choices to that program and reads the resulting CSVs.
-React displays the catalog, reports and schedule from those files. C++ performs
-changes and eligibility checks. Keep the menu text and numbers consistent with
-server.cjs if you edit C++. The adapter depends on them. Refreshing requires login.
-Use dummy ASCII data only. Keep a backup of data before experimenting.
+A C++ based **University Course Registration System** designed to simplify student registration, course management, enrollment, prerequisite verification, timetable scheduling, and academic record management.
 
-App.jsx contains the React components. web contains the compiled bundle, local
-font, original SVG campus art and stylesheet. To rebuild only after editing JSX,
-run these commands from this folder with npm and internet access.
+This project demonstrates the practical implementation of fundamental **Data Structures and Algorithms (DSA)** using C++.
 
-    npm install --no-save react@18.3.1 react-dom@18.3.1 lucide-react@1.92.0 esbuild@0.28.2
-    npx esbuild App.jsx --bundle --minify --outfile=web/app.js
+<p align="center">
+  <img src="https://img.shields.io/badge/Language-C++17-blue?style=for-the-badge&logo=c%2B%2B" alt="C++17">
+  <img src="https://img.shields.io/badge/Project-DSA-orange?style=for-the-badge" alt="DSA Project">
+  <img src="https://img.shields.io/badge/Platform-Windows-lightgrey?style=for-the-badge&logo=windows" alt="Windows">
+  <img src="https://img.shields.io/badge/Status-In%20Development-yellow?style=for-the-badge" alt="In Development">
+</p>
 
-## Assessment limits
+---
 
-The instructor document assigns 40% to implementation, 40% to registration,
-documentation and GitHub, and 20% to viva. The interface is a demonstration aid.
-Show the C++ source for the DSA work. The web view uses JavaScript for display
-filtering, ordering and summaries. Use the console to demonstrate the C++ BST
-listing, merge sort timetable and report traversals directly.
-The roadmap references a separate detailed requirements matrix which was not
-included. This package cannot certify every numbered requirement.
+## 📌 Project Overview
 
-# University Course Registration | CS-222
+The University Course Registration System provides a structured platform for students and administrators to manage university course registration activities.
 
-Extract the ZIP first. Open registration.exe inside Registration on Windows.
-Keep data beside the program. To rebuild from that folder with MinGW g++:
+Students can register accounts, explore available courses, enroll in courses, drop courses, and maintain their academic records.
 
-    g++ -std=c++17 -Wall -Wextra -static *.cpp -o registration.exe
+Administrators can manage the course catalog, update course information, monitor enrollment, and generate reports.
 
-Never compile only main.cpp. The functions live in the other .cpp files, so g++ main.cpp gives undefined reference errors.
+The main objective is to implement core DSA concepts through a practical, menu-driven C++ application.
 
-Use reg nos 2025066, 2025001, 2025002, 2025003 with password demo. Choose Admin and enter admin123.
-These passwords are plain text for a local classroom demo. Use fictional data only.
-Run one copy at a time. Each save rewrites six CSV files. Extract a fresh copy to reset.
-Search and IDs are case-sensitive. Text fields cannot contain commas.
+## 🎯 Project Objectives
 
-## Five-minute demo
+- Implement fundamental data structures using C++.
+- Develop an efficient student registration and login system.
+- Organize and manage university courses.
+- Implement course enrollment and dropping functionality.
+- Verify course prerequisites using graphs.
+- Manage waiting lists using queues.
+- Detect timetable clashes using sorting algorithms.
+- Store and retrieve records using file handling.
+- Understand and analyze algorithmic time complexity.
 
-Run registration.exe. It greets you and asks: 1 Student or 2 Admin.
-1. Student > 1 Login as 2025066 / demo. Choose 1 See courses offered, semester 2.
-2. Choose 2 Enroll in a course, type CS112. Then 4 to see your current courses, 5 for the timetable.
-3. Choose 3 Drop a course, type CS112. Choose 0 to log out.
-4. Student > 2 Create account with a reg no like 2025100.
-5. Admin (password admin123) > 1 See courses offered, 10 Seat summary, 11 All student records.
+---
 
-## Feature and function map
+## 🚀 Main Features
 
-| Role | File | What to explain |
+The project consists of eight major modules.
+
+| # | Feature | Description | Data Structure |
+|---|---|---|---|
+| 1 | 👨‍🎓 Student Registration & Login | Student account creation, login and duplicate ID verification. | Hash Table |
+| 2 | 📚 Course Catalog | Add, search and display university courses. | Binary Search Tree |
+| 3 | 📝 Course Enrollment & Drop | Enroll in and drop courses with validation. | Linked List + BST |
+| 4 | 🔗 Prerequisite Verification | Verify course prerequisites and detect cycles. | Directed Graph + DFS |
+| 5 | ⏳ Waiting List Management | Manage students waiting for available seats. | Linked Queue |
+| 6 | 🗓️ Timetable & Clash Detection | Generate timetables and identify overlapping classes. | Array + Merge Sort |
+| 7 | 📊 Student Academic Records | Maintain registered and completed course records. | Linked Lists |
+| 8 | 🛠️ Admin & Course Management | Manage courses and generate enrollment reports. | BST + Graph |
+
+---
+
+## 🧠 Data Structures & Algorithms
+
+This project focuses on implementing data structures and algorithms to solve real-world registration problems.
+
+### 1. #️⃣ Hash Table
+
+**Used in:** Student Registration & Login
+
+- Store student records using unique student IDs.
+- Perform efficient student searching.
+- Prevent duplicate student registration.
+- Handle collisions using Separate Chaining.
+
+**Average Time Complexity:** `O(1)`
+
+### 2. 🌳 Binary Search Tree (BST)
+
+**Used in:** Course Catalog & Admin Management
+
+- Insert new courses.
+- Search courses using course codes.
+- Update and delete course records.
+- Display courses in sorted order using In-order Traversal.
+
+**Average Search Complexity:** `O(log n)` for a balanced tree.
+
+### 3. 🔗 Linked List
+
+**Used in:** Course Enrollment & Academic Records
+
+- Maintain registered courses.
+- Store completed courses.
+- Insert and delete course records dynamically.
+- Search student course records.
+
+**Insertion at Head:** `O(1)`
+
+### 4. 🕸️ Graph
+
+**Used in:** Prerequisite Verification
+
+- Represent relationships between courses.
+- Maintain prerequisite dependencies.
+- Implement Depth-First Search (DFS).
+- Detect cycles in prerequisite relationships.
+- Generate topological ordering.
+
+**DFS Complexity:** `O(V + E)`
+
+### 5. ⏳ Queue
+
+**Used in:** Waiting List Management
+
+- Maintain students waiting for available seats.
+- Follow First-In-First-Out (FIFO).
+- Enqueue students when a course is full.
+- Dequeue eligible students when seats become available.
+
+**Enqueue / Dequeue:** `O(1)`
+
+### 6. 🔀 Merge Sort
+
+**Used in:** Timetable Management
+
+- Sort class schedules by day and starting time.
+- Organize timetable records.
+- Support efficient timetable clash detection.
+
+**Time Complexity:** `O(n log n)`
+
+### 7. ⏰ Interval Overlap Detection
+
+**Used in:** Timetable Clash Detection
+
+The system checks whether two classes overlap.
+
+```cpp
+a.start < b.end && b.start < a.end
+```
+
+Back-to-back classes are allowed if one class ends exactly when another begins.
+
+---
+
+## 🔄 Course Enrollment Workflow
+
+The enrollment process follows a sequence of validation checks.
+
+```text
+          👨‍🎓 Student Selects Course
+                     |
+                     v
+             📚 Course Exists?
+                     |
+                     v
+            🔎 Already Enrolled?
+                     |
+                     v
+         🔗 Prerequisites Completed?
+                     |
+                     v
+           🎓 Credit Limit Valid?
+                     |
+                     v
+           🗓️ Timetable Clash?
+                     |
+                     v
+             💺 Seat Available?
+                     |
+             +-------+-------+
+             |               |
+            YES              NO
+             |               |
+             v               v
+       ✅ Enroll Student   ⏳ Add to Queue
+             |               |
+             +-------+-------+
+                     |
+                     v
+               💾 Save Data
+```
+
+### Enrollment Validation
+
+Before confirming enrollment, the system checks:
+
+1. Course availability.
+2. Duplicate enrollment.
+3. Prerequisite completion.
+4. Maximum credit limit.
+5. Timetable conflicts.
+6. Available course seats.
+
+If all conditions are satisfied, the student is enrolled successfully.
+
+If the course is full, the student can join the waiting list.
+
+---
+
+## 🏗️ Project Architecture
+
+The application follows a modular architecture with three major layers.
+
+| Layer | Responsibility |
+|---|---|
+| 📦 Models | Student, Course and TimeSlot structures. |
+| 🧠 Data Structures | Hash Table, BST, Linked List, Queue and Graph implementations. |
+| ⚙️ Logic & UI | Registration rules, menus, file handling and application operations. |
+
+### 📁 Project Directory Structure
+
+```text
+course-registration/
+│
+├── include/
+│   ├── models.h
+│   ├── HashTable.h
+│   ├── CourseBST.h
+│   ├── LinkedList.h
+│   ├── Queue.h
+│   ├── Graph.h
+│   └── Sort.h
+│
+├── src/
+│   ├── main.cpp
+│   ├── Menu.cpp
+│   ├── Registrar.cpp
+│   └── FileManager.cpp
+│
+├── data/
+│   ├── students.csv
+│   ├── courses.csv
+│   ├── prereqs.csv
+│   ├── enrollments.csv
+│   ├── completed.csv
+│   └── waitlists.csv
+│
+├── README.md
+│
+└── .gitignore
+```
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| 💻 C++ | Core programming language |
+| ⚙️ C++17 | Programming standard |
+| 🧠 DSA | Data structures and algorithms |
+| 📂 CSV | Data storage and file handling |
+| 🔧 Git | Version control |
+| 🐙 GitHub | Source code management |
+| 🖥️ GCC / MinGW | Compilation |
+
+---
+
+## ⚙️ Installation & Setup
+
+### 📋 Requirements
+
+- Windows / Linux / macOS
+- GCC or MinGW C++ compiler
+- C++17 support
+- Git
+
+### 1. Clone Repository
+
+```bash
+git clone <repository-url>
+```
+
+### 2. Navigate to Project Directory
+
+```bash
+cd course-registration
+```
+
+### 3. Compile the Project
+
+```bash
+g++ -std=c++17 -Iinclude src/*.cpp -o registration
+```
+
+### 4. Run the Application
+
+**Windows:**
+
+```bash
+registration.exe
+```
+
+**Linux / macOS:**
+
+```bash
+./registration
+```
+
+---
+
+## 💾 File Handling & Data Storage
+
+The system uses CSV files to maintain persistent records.
+
+| File | Purpose |
+|---|---|
+| `students.csv` | Student information |
+| `courses.csv` | Course information |
+| `prereqs.csv` | Course prerequisites |
+| `enrollments.csv` | Student enrollment records |
+| `completed.csv` | Completed courses |
+| `waitlists.csv` | Waiting list records |
+
+The application loads available records at startup and saves changes to the relevant files.
+
+---
+
+## ⏱️ Time Complexity Analysis
+
+| Operation | Data Structure | Time Complexity |
 |---|---|---|
-| Student | 01_login.cpp | registerStudent checks uniqueness with findStudent. bucket selects a chain. login compares passwords. |
-| Student | 02_catalog.cpp | findCourse searches by code. catalog visits left, root, right and filters by title. showCourse includes seats, meetings and requirements. |
-| Student | 03_enrollment.cpp | eligible checks duplicates, completion, prerequisites, credits and clashes. enroll checks capacity. drop releases a seat. |
-| Both | 04_prerequisites.cpp | prerequisites lists missing direct requirements. addRequirement uses reaches for DFS cycle prevention. referenced protects dependencies. |
-| Both | 05_waitlist.cpp | joinQueue checks duplicates. enqueue adds at rear. peek and dequeue use the front. promote rechecks eligibility and saves a login notice. |
-| Student | 06_timetable.cpp | appendSlots collects meetings. mergeSort orders by day and start. timetable displays classes or finds a clash. |
-| Both | 07_records.cpp | List supports add, contains and remove. records shows both lists and credits. Admin complete records prior work or finishes an enrollment. |
-| Admin | 08_admin.cpp and reports.cpp | admin checks access and routes edits. readDetails validates meetings. insertCourse and eraseCourse are in 02_catalog.cpp. roster lists students and queue order. summary shows seat counts. |
-| System | main.cpp, system.h, files.cpp | ask and number validate input. studentMenu restricts student actions. load rebuilds links. save and writeTree persist changes. cleanup releases nodes. |
+| Find Student | Hash Table | `O(1)` Average |
+| Find Course | BST | `O(log n)` Balanced |
+| Display Sorted Courses | BST In-order | `O(n)` |
+| Insert Course in Student List | Linked List | `O(1)` |
+| Search Registered Courses | Linked List | `O(n)` |
+| Enqueue Student | Queue | `O(1)` |
+| Dequeue Student | Queue | `O(1)` |
+| Prerequisite Cycle Detection | DFS | `O(V + E)` |
+| Timetable Sorting | Merge Sort | `O(n log n)` |
+| Timetable Clash Scanning | Interval Scan | `O(n)` |
 
-## Rules and data
+*Note: BST operations can reach O(n) in the worst case if the tree becomes unbalanced.*
 
-LIMIT in system.h is 21 credit hours per semester.
-Courses are the GIKI BS Software Engineering semester 1 and 2 plan (UG Prospectus 2024). A course has 1 to 3 weekly meetings.
-Monday is 1 and Sunday is 7. Enter minutes after midnight, e.g. 540 for 9 am.
-Only capacity can change on active courses. History locks course details and deletion.
-A course required elsewhere cannot be deleted. Completed courses cannot be repeated.
-Admin can enter prior completions directly. Students who become ineligible lose their queue place when considered.
-The project uses the eight roadmap features. The instructor lists other DSA examples such as stacks,
-array queues and doubly linked lists. These are outside this implementation.
+---
 
-CSV files have no header. Keep all six files present, even when empty.
-- students stores ID, name, password and optional notice.
-- courses stores code, title, department, credits, semester, capacity, meeting count, then day/start/end triples.
-- prereqs stores required code followed by dependent code.
-- completed, enrollments and waitlists store student ID followed by course code in each row.
+## 🧪 Testing & Validation
 
-## Viva notes
+The following scenarios will be tested to ensure reliable system functionality.
 
-For fixed-length keys, student lookup averages O(1), worst O(S) for S students in one chain.
-Course lookup costs O(h) for tree height h, worst O(C) for C sorted insertions.
-Catalog traversal visits O(C) nodes plus title matching and output.
-List insertion costs O(1), search and deletion O(R) for R entries.
-Queue insertion and removal cost O(1), duplicate checking O(W) for W waiting students.
-Checking P prerequisites against H completions costs O(PH).
-DFS visits up to C courses and E edges, with a BST lookup per edge, O(C + E h).
-Sorting K meetings takes O(K log K) time and O(K) temporary space, followed by an O(K) scan.
-Collecting meetings and summing credits each require O(R h) for R current courses.
-Saving takes time proportional to all stored data, even after a single change.
+- [ ] 👨‍🎓 Student registration
+- [ ] 🔐 Student login authentication
+- [ ] 🚫 Duplicate student ID prevention
+- [ ] 📚 Course insertion and searching
+- [ ] 🌳 BST deletion operations
+- [ ] 📝 Course enrollment and dropping
+- [ ] 🔗 Prerequisite verification
+- [ ] 🔄 Graph cycle detection
+- [ ] ⏳ Waiting list FIFO verification
+- [ ] 🗓️ Timetable clash detection
+- [ ] 📊 Academic record management
+- [ ] 💾 CSV data persistence
+- [ ] 🧹 Dynamic memory management
 
-The instructor separately grades documentation, forms, GitHub contributions and viva.
-This guide covers the code. Use the official Word template and your team's own screenshots and commit history.
+---
 
+## 🌿 Git & GitHub Workflow
+
+The project follows a structured Git branching strategy.
+
+| Branch | Purpose |
+|---|---|
+| `main` | Stable project version |
+| `develop` | Integration of completed features |
+| `feature/student-auth` | Student registration and login |
+| `feature/course-catalog` | Course catalog |
+| `feature/enroll-drop` | Course enrollment |
+| `feature/prerequisites` | Prerequisite verification |
+| `feature/waitlist` | Waiting list |
+| `feature/timetable` | Timetable management |
+| `feature/admin-courses` | Admin course management |
+
+### Example Git Commands
+
+```bash
+git checkout develop
+
+git checkout -b feature/course-catalog
+
+git add .
+
+git commit -m "Add course catalog functionality"
+
+git push -u origin feature/course-catalog
+```
+
+---
+
+## 🔮 Future Improvements
+
+Possible improvements for future versions:
+
+- 📈 Self-balancing AVL Tree implementation.
+- 🔐 Improved password security.
+- 📊 Advanced academic reports.
+- 🗓️ Improved timetable management.
+- ⚡ Performance optimization.
+- 🖥️ Graphical User Interface (GUI), if permitted by project scope.
+
+---
+
+## 🎓 Academic Information
+
+| Detail | Information |
+|---|---|
+| 📚 Project Title | University Course Registration System |
+| 📖 Course | CS-221: Data Structures & Algorithms |
+| 💻 Language | C++ |
+| 🏫 Project Type | Semester Project |
+| 👨‍🎓 Student Name | Your Name |
+| 🆔 Registration Number | Your Registration Number |
+| 🏛️ Department | Your Department |
+| 👨‍🏫 Instructor | Instructor Name |
+
+---
+
+## ⭐ Acknowledgement
+
+This project is developed as part of the **CS-221 Data Structures & Algorithms semester project** to demonstrate the practical implementation of fundamental data structures and algorithms using C++.
+
+---
+
+<p align="center">
+  <b>🎓 University Course Registration System</b>
+  <br>
+  <i>Organizing Courses, Simplifying Registration, Applying DSA.</i>
+  <br><br>
+  ⭐ If you find this project interesting, consider giving the repository a star!
+</p>
