@@ -1,3 +1,5 @@
 backup_before_update/
 _incoming/
 main.exe
+config.bat
+node_modules
